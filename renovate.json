@@ -4,6 +4,19 @@
     "config:recommended",
     ":disableDependencyDashboard"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update postgres image tags annotated with a renovate comment",
+      "managerFilePatterns": [
+        "/^src/main/resources/application\\.properties$/",
+        "/^e2e/e2e-tests\\.sh$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>[^\\s]+)\\s+.*?postgres:(?<currentValue>[^\\s]+)"
+      ]
+    }
+  ],
   "packageRules": [
     {
       "groupName": "Non-major dependency updates",
