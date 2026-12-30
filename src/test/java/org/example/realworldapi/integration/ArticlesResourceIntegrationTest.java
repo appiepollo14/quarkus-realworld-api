@@ -5,7 +5,6 @@ import static org.example.realworldapi.constants.TestConstants.*;
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.Matchers.hasKey;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.ws.rs.core.MediaType;
 import java.util.Arrays;
@@ -316,8 +315,7 @@ public class ArticlesResourceIntegrationTest extends AbstractIntegrationTest {
 
   @Test
   public void
-      givenValidArticleRequestWithoutTags_whenExecuteCreateArticleEndpoint_shouldReturnACreatedArticle()
-          throws JsonProcessingException {
+      givenValidArticleRequestWithoutTags_whenExecuteCreateArticleEndpoint_shouldReturnACreatedArticle() {
 
     final var loggedUser =
         createUserEntity("loggedUser", "loggeduser@mail.com", "bio", "image", "loggeduser123");
@@ -358,8 +356,7 @@ public class ArticlesResourceIntegrationTest extends AbstractIntegrationTest {
 
   @Test
   public void
-      givenValidArticleRequestWithTags_whenExecuteCreateArticleEndpoint_shouldReturnACreatedArticle()
-          throws JsonProcessingException {
+      givenValidArticleRequestWithTags_whenExecuteCreateArticleEndpoint_shouldReturnACreatedArticle() {
 
     final var loggedUser =
         createUserEntity("loggedUser", "loggeduser@mail.com", "bio", "image", "loggeduser123");
@@ -431,8 +428,7 @@ public class ArticlesResourceIntegrationTest extends AbstractIntegrationTest {
 
   @Test
   public void
-      givenExistentArticle_whenExecuteUpdateArticleEndpoint_shouldReturnUpdatedArticleWithStatusCode200()
-          throws JsonProcessingException {
+      givenExistentArticle_whenExecuteUpdateArticleEndpoint_shouldReturnUpdatedArticleWithStatusCode200() {
     final var loggedUser =
         createUserEntity("loggedUser", "loggeduser@mail.com", "bio", "image", "loggeduser123");
     final var article = createArticleEntity(loggedUser, "Title", "Description", "Body");
@@ -517,8 +513,7 @@ public class ArticlesResourceIntegrationTest extends AbstractIntegrationTest {
 
   @Test
   public void
-      givenExistentArticleWithoutComments_whenExecuteCreateCommentEndpoint_shouldReturnCommentWithStatusCode200()
-          throws JsonProcessingException {
+      givenExistentArticleWithoutComments_whenExecuteCreateCommentEndpoint_shouldReturnCommentWithStatusCode200() {
 
     final var loggedUser =
         createUserEntity("loggedUser", "loggeduser@mail.com", "bio", "image", "loggeduser123");

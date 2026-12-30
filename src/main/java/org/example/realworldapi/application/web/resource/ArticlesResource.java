@@ -1,7 +1,5 @@
 package org.example.realworldapi.application.web.resource;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.transaction.Transactional;
@@ -25,6 +23,7 @@ import org.example.realworldapi.domain.model.article.ArticleFilter;
 import org.example.realworldapi.domain.model.comment.DeleteCommentInput;
 import org.example.realworldapi.domain.model.constants.ValidationMessages;
 import org.example.realworldapi.infrastructure.web.qualifiers.NoWrapRootValueObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 @Path("/articles")
 @AllArgsConstructor
@@ -51,8 +50,7 @@ public class ArticlesResource {
   public Response feed(
       @QueryParam("offset") int offset,
       @QueryParam("limit") int limit,
-      @Context SecurityContext securityContext)
-      throws JsonProcessingException {
+      @Context SecurityContext securityContext) {
     final var loggedUserId = resourceUtils.getLoggedUserId(securityContext);
     final var articlesFilter =
         new ArticleFilter(offset, resourceUtils.getLimit(limit), loggedUserId, null, null, null);
@@ -73,8 +71,7 @@ public class ArticlesResource {
       @QueryParam("tag") List<String> tags,
       @QueryParam("author") List<String> authors,
       @QueryParam("favorited") List<String> favorited,
-      @Context SecurityContext securityContext)
-      throws JsonProcessingException {
+      @Context SecurityContext securityContext) {
     final var loggedUserId = resourceUtils.getLoggedUserId(securityContext);
     final var filter =
         new ArticleFilter(
@@ -151,8 +148,7 @@ public class ArticlesResource {
   @Produces(MediaType.APPLICATION_JSON)
   public Response getCommentsBySlug(
       @PathParam("slug") @NotBlank(message = ValidationMessages.SLUG_MUST_BE_NOT_BLANK) String slug,
-      @Context SecurityContext securityContext)
-      throws JsonProcessingException {
+      @Context SecurityContext securityContext) {
     final var loggedUserId = resourceUtils.getLoggedUserId(securityContext);
     final var comments = findCommentsByArticleSlug.handle(slug);
     return Response.ok(
