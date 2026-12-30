@@ -41,9 +41,9 @@ if [ ! -f ../target/quarkus-app/quarkus-run.jar ]; then
     exit 1
 fi
 
-# Run a PostgreSQL 17 container with the specified environment variable
-echo "Starting PostgreSQL 17 container..."
-docker run --name postgres_test_container -e POSTGRES_PASSWORD=123456 -p 5432:5432 -d postgres:17
+# Run a PostgreSQL 19 container with the specified environment variable
+echo "Starting PostgreSQL 19 container..."
+docker run --name postgres_test_container -e POSTGRES_PASSWORD=123456 -p 5432:5432 -d postgres:19
 
 # Wait for PostgreSQL to be ready
 echo "Waiting for PostgreSQL to start..."
