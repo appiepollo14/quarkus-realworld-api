@@ -4,7 +4,6 @@ import static io.restassured.RestAssured.given;
 import static org.example.realworldapi.constants.TestConstants.*;
 import static org.hamcrest.Matchers.*;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.ws.rs.core.MediaType;
 import java.util.UUID;
@@ -67,8 +66,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
 
   @Test
   public void
-      givenARequestWithoutAuthorizationHeader_whenExecuteGetUserEndpoint_shouldReturnUnauthorized()
-          throws JsonProcessingException {
+      givenARequestWithoutAuthorizationHeader_whenExecuteGetUserEndpoint_shouldReturnUnauthorized() {
 
     final var user = UserEntityUtils.create("user1", "user1@mail.com", "123");
 
@@ -82,8 +80,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  public void givenAExistentUser_whenExecuteUpdateUserEndpoint_shouldReturnUpdatedUser()
-      throws JsonProcessingException {
+  public void givenAExistentUser_whenExecuteUpdateUserEndpoint_shouldReturnUpdatedUser() {
 
     final var user = createUserEntity("user1", "user1@mail.com", "bio", "image", "123");
 
@@ -118,8 +115,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithEmptyBody_shouldReturn422()
-      throws JsonProcessingException {
+  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithEmptyBody_shouldReturn422() {
 
     final var user = createUserEntity("user1", "user1@mail.com", "bio", "image", "123");
 
@@ -138,8 +134,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  public void givenAnotherExistingUsername_whenExecuteUpdateUserEndpoint_shouldReturn409()
-      throws JsonProcessingException {
+  public void givenAnotherExistingUsername_whenExecuteUpdateUserEndpoint_shouldReturn409() {
 
     final var otherUser = createUserEntity("user", "user@mail.com", "bio", "image", "123");
 
@@ -162,8 +157,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  public void givenAnotherExistingEmail_whenExecuteUpdateUserEndpoint_shouldReturn409()
-      throws JsonProcessingException {
+  public void givenAnotherExistingEmail_whenExecuteUpdateUserEndpoint_shouldReturn409() {
 
     final var otherUser = createUserEntity("user", "user@mail.com", "bio", "image", "123");
 
@@ -186,8 +180,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithEmptyUsername_shouldReturn422()
-      throws JsonProcessingException {
+  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithEmptyUsername_shouldReturn422() {
 
     final var user = createUserEntity("user1", "user1@mail.com", "bio", "image", "123");
 
@@ -207,8 +200,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithInvalidEmail_shouldReturn422()
-      throws JsonProcessingException {
+  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithInvalidEmail_shouldReturn422() {
 
     final var user = createUserEntity("user1", "user1@mail.com", "bio", "image", "123");
 
@@ -232,8 +224,7 @@ public class UserResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithBlankUsername_shouldReturn422()
-      throws JsonProcessingException {
+  public void givenAExistentUser_whenExecuteUpdateUserEndpointWithBlankUsername_shouldReturn422() {
 
     final var user = createUserEntity("user1", "user1@mail.com", "bio", "image", "123");
 

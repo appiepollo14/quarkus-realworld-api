@@ -5,7 +5,6 @@ import static org.example.realworldapi.constants.TestConstants.API_PREFIX;
 import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasSize;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.ws.rs.core.MediaType;
 import org.apache.http.HttpStatus;
@@ -22,8 +21,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   private final String LOGIN_PATH = USERS_RESOURCE_PATH + "/login";
 
   @Test
-  void givenAValidUser_whenCallingRegisterUserEndpoint_thenReturnAnUserWithTokenFieldAndCode201()
-      throws JsonProcessingException {
+  void givenAValidUser_whenCallingRegisterUserEndpoint_thenReturnAnUserWithTokenFieldAndCode201() {
 
     NewUserRequest newUser = new NewUserRequest();
     newUser.setUsername("user");
@@ -55,8 +53,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  void givenAPersistedUser_whenCallingRegisterUserEndpointWithExistingEmail_thenReturnCode409()
-      throws JsonProcessingException {
+  void givenAPersistedUser_whenCallingRegisterUserEndpointWithExistingEmail_thenReturnCode409() {
 
     String userPassword = "123";
 
@@ -78,8 +75,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  void givenAPersistedUser_whenCallingRegisterUserEndpointWithExistingUsername_thenReturnCode409()
-      throws JsonProcessingException {
+  void givenAPersistedUser_whenCallingRegisterUserEndpointWithExistingUsername_thenReturnCode409() {
 
     String userPassword = "123";
 
@@ -101,7 +97,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  void givenAnInvalidUser_thenReturnErrorsWith422Code() throws JsonProcessingException {
+  void givenAnInvalidUser_thenReturnErrorsWith422Code() {
 
     NewUserRequest newUser = new NewUserRequest();
 
@@ -123,7 +119,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  void givenAnInvalidEmail_thenReturnErrorsWith422Code() throws JsonProcessingException {
+  void givenAnInvalidEmail_thenReturnErrorsWith422Code() {
 
     NewUserRequest newUser = new NewUserRequest();
     newUser.setUsername("username");
@@ -145,8 +141,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  void givenAInvalidLogin_whenExecuteLoginEndpoint_shouldReturnErrorsWith422Code()
-      throws JsonProcessingException {
+  void givenAInvalidLogin_whenExecuteLoginEndpoint_shouldReturnErrorsWith422Code() {
 
     LoginRequest loginRequest = new LoginRequest();
 
@@ -161,8 +156,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  void givenAInvalidLoginEmail_whenExecuteLoginEndpoint_shouldReturnUnauthorized()
-      throws JsonProcessingException {
+  void givenAInvalidLoginEmail_whenExecuteLoginEndpoint_shouldReturnUnauthorized() {
 
     String userPassword = "123";
 
@@ -181,8 +175,7 @@ class UsersResourceIntegrationTest extends AbstractIntegrationTest {
   }
 
   @Test
-  void givenAInvalidLoginPassword_whenExecuteLoginEndpoint_shouldReturnUnauthorized()
-      throws JsonProcessingException {
+  void givenAInvalidLoginPassword_whenExecuteLoginEndpoint_shouldReturnUnauthorized() {
 
     final var user = createUserEntity("user1", "user1@mail.com", "123", "bio", "image");
 

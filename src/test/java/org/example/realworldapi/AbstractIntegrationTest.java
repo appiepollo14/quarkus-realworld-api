@@ -1,6 +1,5 @@
 package org.example.realworldapi;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.slugify.Slugify;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -12,6 +11,7 @@ import org.example.realworldapi.infrastructure.provider.JwtTokenProvider;
 import org.example.realworldapi.infrastructure.repository.hibernate.entity.*;
 import org.example.realworldapi.util.UserEntityUtils;
 import org.junit.jupiter.api.AfterEach;
+import tools.jackson.databind.ObjectMapper;
 
 public class AbstractIntegrationTest {
 
